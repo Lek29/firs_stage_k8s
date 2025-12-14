@@ -4,6 +4,9 @@ ENV PYTHONDONTWRITEBYTECODE 1
 
 WORKDIR /webapp
 COPY requirements.txt /webapp/
+
+RUN sed -i 's/deb.debian.org/ftp.ru.debian.org/g' /etc/apt/sources.list
+
 RUN apt update && apt install -y python3-pip                                  \
     && pip3 install -r requirements.txt                                       \
     && apt remove -y python3-pip                                              \

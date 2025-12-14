@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: django-app
+  labels:
+    app.kubernetes.io/name: django-app
+    app.kubernetes.io/instatnce: django-production
+    app.kbernetes.io/vesion: "1.0.0"
+    app.kbernetes.io/component: backend
+    app.kbernetes.io/part-of: my-django-project
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: django-app
+      app.kubernetes.io/instance: django-production
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: django-app
+        app.kubernetes.io/instance: django-production
+        app.kubernetes.io/version: "1.0.0"
+        app.kubernetes.io/component: backend
+        app.kubernetes.io/part-of: my-django-project
+    spec:
+      containers:
+      - name: django-app
+        image: my-django-app:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+        command: ["python", "manage.py", "runserver"]
+        args: ["0.0.0.0:8000"]
+        env:
+        - name: SECRET_KEY
+          value: "django-insecure-test-key-for-minikube-12345"
+        - name: DEBUG
+          value: "True"
+        - name: ALLOWED_HOSTS
+          value: "*"
+        - name: DATABASE_URL
+          value: "postgres://mysite_user:mysite_password123@host.docker.internal:5433/mysite_db"

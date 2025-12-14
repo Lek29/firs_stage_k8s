@@ -1,4 +1,15 @@
+django-secret.yaml
+*-secret.yaml
+*-secrets.yaml
+
 # Byte-compiled / optimized / DLL files
+
 __pycache__/
 *.py[cod]
 *$py.class
+
+*.tmp
+*.log
+
+.env
+*.env.local
