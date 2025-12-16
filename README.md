@@ -75,3 +75,43 @@ $ docker compose build web
 `ALLOWED_HOSTS` -- настройка Django со списком разрешённых адресов. Если запрос прилетит на другой адрес, то сайт ответит ошибкой 400. Можно перечислить несколько адресов через запятую, например `127.0.0.1,192.168.0.1,site.test`. [Документация Django](https://docs.djangoproject.com/en/3.2/ref/settings/#allowed-hosts).
 
 `DATABASE_URL` -- адрес для подключения к базе данных PostgreSQL. Другие СУБД сайт не поддерживает. [Формат записи](https://github.com/jacobian/dj-database-url#url-schema).
+
+## Создание Secret
+
+**Создать из YAML файла**
+
+1. Создайте файл django-secret.yaml (НЕ коммитить в Git!):
+
+```yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: django-secrets
+type: Opaque
+data:
+  SECRET_KEY: <ваш-base64-encoded-secret-key>
+  DATABASE_URL: <ваш-base64-encoded-database-url>
+  ```
+
+2. Закодируйте значения в `base64`:
+
+```bash
+
+echo -n "ваш-secret-key" | base64
+echo -n "postgres://user:password@host:5432/dbname" | base64
+```
+3. Примените `Secret`:
+
+```bash
+kubectl apply -f django-secret.yaml
+```
+### Проверка Secret
+```bash
+# Посмотреть список Secret
+kubectl get secrets
+```
+
+```
+# Подробная информация (значения закодированы)
+kubectl describe secret django-secrets
+```
