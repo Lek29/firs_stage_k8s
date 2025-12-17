@@ -115,3 +115,11 @@ kubectl get secrets
 # Подробная информация (значения закодированы)
 kubectl describe secret django-secrets
 ```
+## Порядок запуска
+
+```bash
+kubectl apply -f postgres-db.yaml,django-secret.yaml,django-deployment.yaml,django-service.yaml,django-ingress.yaml
+```
+```bash
+kubectl exec -it deployment/django-app -- python manage.py migrate
+```
