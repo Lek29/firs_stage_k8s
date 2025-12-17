@@ -5,8 +5,10 @@ metadata:
 spec:
   schedule: "0 0 1 * *"
   concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 60
   jobTemplate:
     spec:
+      ttlSecondsAfterFinished: 300
       template:
         spec:
           containers:
