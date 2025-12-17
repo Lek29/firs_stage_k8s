@@ -123,3 +123,12 @@ kubectl apply -f postgres-db.yaml,django-secret.yaml,django-deployment.yaml,djan
 ```bash
 kubectl exec -it deployment/django-app -- python manage.py migrate
 ```
+## Автоматизация
+Очистка устаревших сессий настроена через `CronJob`. 
+Запуск первого числа каждого месяца.
+Для ручного запуска использовать команду:
+
+```bash
+
+kubectl create job --from=cronjob/django-clearsessions manual-run
+```
