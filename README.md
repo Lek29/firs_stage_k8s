@@ -132,3 +132,14 @@ kubectl exec -it deployment/django-app -- python manage.py migrate
 
 kubectl create job --from=cronjob/django-clearsessions manual-run
 ```
+
+## Развертывание базы данных
+Для базы данных использовался Helm-чарт Bitnami PostgreSQL:
+1. Установка Helm-чарта:
+   helm install my-release oci://registry-1.docker.io/bitnamicharts/postgresql \
+     --set auth.database=starburger \
+     --set auth.username=burgeruser \
+     --set auth.password=burgerpass \
+     --set persistence.size=1Gi
+
+2. После установки необходимо обновить DATABASE_URL в секретах
